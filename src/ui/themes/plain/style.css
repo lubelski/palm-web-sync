@@ -1,0 +1,173 @@
+/* Plain web: lightly styled HTML with the browser's own controls. */
+
+.theme-plain {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  color: #1a1a1a;
+  background: #fff;
+}
+.plain-page {
+  max-width: 980px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 20px 28px;
+  display: flex;
+  flex-direction: column;
+}
+.plain-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ccc;
+}
+.plain-brand {
+  font-size: 24px;
+  font-weight: 700;
+}
+.plain-header nav {
+  display: flex;
+  gap: 16px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+.theme-plain a {
+  color: #1a4fd6;
+}
+.plain-link-disabled {
+  color: #999;
+}
+.theme-plain main {
+  flex: 1;
+  min-height: 0;
+  padding: 14px 0;
+}
+.plain-footer {
+  border-top: 1px solid #ccc;
+  padding-top: 12px;
+  font-size: 13px;
+  color: #444;
+}
+.theme-plain h1 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+.theme-plain h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.plain-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  height: 100%;
+  min-height: 0;
+}
+.plain-columns > section {
+  overflow: auto;
+}
+.plain-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.plain-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.plain-table th {
+  text-align: left;
+  border-bottom: 2px solid #222;
+  padding: 6px 8px;
+}
+.plain-table td {
+  border-bottom: 1px solid #ddd;
+  padding: 6px 8px;
+}
+.plain-table tr.selected td {
+  background: #e8f0fe;
+}
+.plain-table tr.done td:not(:first-child) {
+  color: #888;
+}
+.plain-table tr.done .task {
+  text-decoration: line-through;
+}
+.footnote {
+  font-size: 13px;
+  color: #444;
+}
+.plain-box {
+  border: 1px solid #bbb;
+  padding: 14px;
+}
+.theme-plain .todo-editor .field label,
+.theme-plain .priority legend {
+  font-weight: 600;
+}
+.theme-plain button.danger {
+  color: #b42318;
+  margin-left: auto;
+}
+
+.theme-plain .view-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+.theme-plain .view-header {
+  margin-bottom: 12px;
+}
+.theme-plain .view-note {
+  color: #555;
+}
+.theme-plain .grid th {
+  background: #fff;
+  border-bottom: 2px solid #222;
+  padding: 6px 8px;
+  font-weight: 600;
+}
+.theme-plain .grid td {
+  border-bottom: 1px solid #ddd;
+  padding: 6px 8px;
+}
+.theme-plain .grid tr.selected td {
+  background: #e8f0fe;
+}
+.theme-plain .drop-hint {
+  border: 2px dashed #bbb;
+  margin-top: 12px;
+  color: #444;
+}
+.theme-plain .drop-zone.over .drop-hint {
+  background: #e8f0fe;
+}
+
+.theme-plain .dialog-backdrop {
+  background: rgba(0, 0, 0, 0.25);
+}
+.theme-plain .dialog {
+  background: #fff;
+  border: 1px solid #999;
+  padding: 18px 20px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+}
+.theme-plain .dialog-titlebar {
+  margin-bottom: 12px;
+}
+.theme-plain .dialog-footer {
+  margin-top: 12px;
+}
+.theme-plain .progress {
+  background: #eee;
+}
+.theme-plain .progress-fill {
+  background: #1a4fd6;
+}
+.theme-plain .prefs fieldset {
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+}
+.theme-plain .hotsync-icon {
+  display: none;
+}
