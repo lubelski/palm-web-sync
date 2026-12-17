@@ -1,0 +1,17 @@
+palm-sync
+Copyright Chuan Ji <chuan@jichu4n.com> and the palm-sync contributors.
+https://github.com/jichu4n/palm-sync
+
+Licensed under the Apache License, Version 2.0 (see LICENSE in this folder),
+as declared by the "license" field of palm-sync's package.json. The upstream
+repository does not include a LICENSE file, so the standard Apache 2.0 text is
+included here.
+
+palm-sync.browser.js is a browserify bundle of palm-sync's own browser entry
+point (src/index-browser.ts) at the commit named in SOURCE.txt. palm-sync's
+source was not changed. The bundle also contains the packages listed in
+THIRD_PARTY_LICENSES.txt, under their own licenses. palm-pdb and serio, by the
+same author, are Apache-2.0 and are covered by LICENSE.
+
+index.d.ts was written for palm-web-sync. It declares only the part of
+palm-sync's API that palm-web-sync uses.
