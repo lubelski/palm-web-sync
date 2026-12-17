@@ -114,6 +114,8 @@ secure context, which Pages provides over HTTPS.
 
 ## Credits and licenses
 
+Cradle is released under the MIT License, in `LICENSE`.
+
 - [palm-sync](https://github.com/jichu4n/palm-sync) by Chuan Ji, Apache License
   2.0, vendored in `vendor/palm-sync/` with its notices.
 - [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next)

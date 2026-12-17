@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "HotSync a Palm OS handheld from the browser, with era themes and Google Drive storage",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
