@@ -1,0 +1,338 @@
+/* Windows 98 style. Feel of the era, not pixel-exact. */
+
+.theme-win98 {
+  --face: #c0c0c0;
+  --hi: #ffffff;
+  --light: #dfdfdf;
+  --shadow: #808080;
+  --dark: #0a0a0a;
+  --navy: #000080;
+  --raised: inset -1px -1px var(--dark), inset 1px 1px var(--hi), inset -2px -2px var(--shadow), inset 2px 2px var(--light);
+  --sunken: inset -1px -1px var(--hi), inset 1px 1px var(--shadow), inset -2px -2px var(--light), inset 2px 2px var(--dark);
+  font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  font-size: 13px;
+  color: #000;
+  background: #008080;
+}
+.theme-win98 body {
+  background: #008080;
+}
+
+.theme-win98 button {
+  background: var(--face);
+  border: 0;
+  box-shadow: var(--raised);
+  padding: 4px 12px;
+  min-height: 24px;
+}
+.theme-win98 button:active:not(:disabled) {
+  box-shadow: var(--sunken);
+}
+.theme-win98 button:disabled {
+  color: var(--shadow);
+  text-shadow: 1px 1px var(--hi);
+}
+.theme-win98 button.default {
+  outline: 1px solid var(--dark);
+  outline-offset: -1px;
+}
+.theme-win98 button:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -5px;
+}
+.theme-win98 input:not([type='checkbox']):not([type='radio']),
+.theme-win98 select,
+.theme-win98 textarea {
+  background: #fff;
+  border: 0;
+  box-shadow: var(--sunken);
+  padding: 4px 6px;
+  border-radius: 0;
+}
+.theme-win98 input:disabled,
+.theme-win98 select:disabled,
+.theme-win98 textarea:disabled {
+  background: var(--face);
+  color: var(--shadow);
+}
+.theme-win98 input[type='checkbox'],
+.theme-win98 input[type='radio'] {
+  accent-color: #000;
+}
+.theme-win98 fieldset {
+  border: 0;
+}
+
+.w98-window {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--face);
+  box-shadow: var(--raised);
+  padding: 3px;
+}
+.w98-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 22px;
+  padding: 0 3px 0 6px;
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--navy), #1084d0);
+}
+.w98-caption {
+  display: flex;
+  gap: 2px;
+}
+.w98-caption span {
+  width: 18px;
+  height: 16px;
+  background: var(--face);
+  box-shadow: var(--raised);
+  color: #000;
+  font-size: 11px;
+  line-height: 15px;
+  text-align: center;
+}
+.w98-menubar {
+  display: flex;
+  padding: 2px 0;
+}
+.w98-menu {
+  position: relative;
+}
+.theme-win98 .w98-menu > button {
+  box-shadow: none;
+  padding: 2px 8px;
+  min-height: 0;
+}
+.theme-win98 .w98-menu > button.open {
+  background: var(--navy);
+  color: #fff;
+}
+.w98-menu-items {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  min-width: 180px;
+  background: var(--face);
+  box-shadow: var(--raised);
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+}
+.theme-win98 .w98-menu-items button {
+  box-shadow: none;
+  text-align: left;
+  padding: 3px 20px;
+  min-height: 0;
+}
+.theme-win98 .w98-menu-items button:hover:not(:disabled) {
+  background: var(--navy);
+  color: #fff;
+}
+.w98-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 6px;
+  border-top: 1px solid var(--shadow);
+  box-shadow: inset 0 1px var(--hi);
+}
+.w98-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.w98-user input {
+  width: 150px;
+}
+.w98-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 4px;
+}
+
+/* The organizer's icon bar. */
+.w98-bar {
+  width: 96px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: #808080;
+  box-shadow: var(--sunken);
+  padding: 2px;
+  overflow: auto;
+}
+.w98-bar-group {
+  background: var(--face);
+  box-shadow: var(--raised);
+  text-align: center;
+  padding: 3px 0;
+}
+.theme-win98 .w98-bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+}
+.theme-win98 .w98-bar-item.active {
+  background: #5a5a5a;
+  box-shadow: var(--sunken);
+}
+.theme-win98 .w98-bar-item:disabled {
+  color: #b0b0b0;
+  text-shadow: none;
+}
+.theme-win98 .w98-bar-item:disabled svg {
+  opacity: 0.35;
+}
+.w98-bar-fill {
+  flex: 1;
+}
+
+.w98-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.theme-win98 .view-header {
+  background: #808080;
+  color: #fff;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+  min-height: 34px;
+}
+.theme-win98 .view-header h2 {
+  font-size: 20px;
+}
+.theme-win98 .view-header select,
+.theme-win98 .view-header input {
+  color: #000;
+}
+.theme-win98 .view-note {
+  font-size: 12px;
+}
+
+.theme-win98 .todo-body {
+  gap: 4px;
+}
+.theme-win98 .table-wrap {
+  background: #fff;
+  box-shadow: var(--sunken);
+  padding: 2px;
+}
+.theme-win98 .grid th {
+  background: var(--face);
+  box-shadow: var(--raised);
+  padding: 3px 6px;
+}
+.theme-win98 .grid td {
+  padding: 3px 6px;
+}
+.theme-win98 .grid tr.selected td {
+  background: var(--navy);
+  color: #fff;
+}
+.theme-win98 .todo-table tr.selected.done td {
+  opacity: 1;
+}
+.theme-win98 .editor-pane {
+  box-shadow: var(--sunken);
+  padding: 10px 12px;
+}
+.theme-win98 .editor-title {
+  margin: 0;
+  font-size: 13px;
+}
+.theme-win98 .pending-dot {
+  border-radius: 50%;
+  background: #e07000;
+}
+
+.theme-win98 .drop-zone {
+  gap: 4px;
+}
+.theme-win98 .drop-hint {
+  border: 1px dashed var(--shadow);
+  color: #333;
+}
+.theme-win98 .drop-zone.over .drop-hint {
+  background: #d4d4ff;
+}
+.theme-win98 .log-list {
+  background: #fff;
+  box-shadow: var(--sunken);
+  padding: 8px 10px;
+}
+.theme-win98 .split > .table-wrap {
+  min-height: 0;
+}
+
+.w98-statusbar {
+  display: flex;
+  gap: 3px;
+  margin-top: 3px;
+}
+.w98-statusbar span {
+  box-shadow: inset -1px -1px var(--hi), inset 1px 1px var(--shadow);
+  padding: 3px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w98-statusbar span:first-child {
+  flex: 1;
+}
+
+/* Windows */
+.theme-win98 .dialog {
+  background: var(--face);
+  box-shadow: var(--raised), 2px 2px 0 rgba(0, 0, 0, 0.35);
+  padding: 3px;
+}
+.theme-win98 .dialog-titlebar {
+  height: 22px;
+  padding: 0 3px 0 6px;
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--navy), #1084d0);
+}
+.theme-win98 .dialog-close {
+  width: 18px;
+  height: 16px;
+  min-height: 0;
+  padding: 0;
+  line-height: 12px;
+  font-weight: 700;
+}
+.theme-win98 .dialog-body {
+  padding: 12px 12px 6px;
+}
+.theme-win98 .dialog-footer {
+  padding: 6px 10px 10px;
+}
+.theme-win98 .dialog-footer button {
+  min-width: 84px;
+}
+.theme-win98 .progress {
+  background: #fff;
+  box-shadow: var(--sunken);
+  padding: 2px;
+}
+.theme-win98 .progress-fill {
+  background: repeating-linear-gradient(90deg, var(--navy) 0 9px, transparent 9px 11px);
+}
+.theme-win98 .prefs fieldset {
+  border: 1px solid var(--shadow);
+  box-shadow: 1px 1px var(--hi);
+  padding: 8px 10px;
+}

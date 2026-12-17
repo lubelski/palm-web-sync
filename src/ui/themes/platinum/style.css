@@ -1,0 +1,314 @@
+/* Platinum style, after classic Mac OS 8 and 9. Feel of the era, not pixel-exact. */
+
+.theme-platinum {
+  --face: #dddddd;
+  --window: #eeeeee;
+  --line: #888888;
+  --dark: #222222;
+  --select: #333399;
+  --row-select: #ccccff;
+  --stripes: repeating-linear-gradient(180deg, #ffffff 0 1px, #bbbbbb 1px 2px, #dddddd 2px 3px);
+  font-family: 'Chivo', system-ui, sans-serif;
+  font-size: 12.5px;
+  color: #000;
+  background: #9a9ab8;
+}
+
+.theme-platinum button {
+  background: linear-gradient(#f6f6f6, #d6d6d6);
+  border: 1px solid var(--dark);
+  border-radius: 4px;
+  padding: 3px 14px;
+  min-height: 22px;
+  box-shadow: inset 1px 1px #fff;
+}
+.theme-platinum button:active:not(:disabled) {
+  background: linear-gradient(#9a9a9a, #bdbdbd);
+}
+.theme-platinum button:disabled {
+  color: #999;
+  border-color: #999;
+}
+.theme-platinum button.default {
+  box-shadow: inset 1px 1px #fff, 0 0 0 2px var(--window), 0 0 0 4px var(--dark);
+  margin: 0 4px;
+}
+.theme-platinum input:not([type='checkbox']):not([type='radio']),
+.theme-platinum select,
+.theme-platinum textarea {
+  background: #fff;
+  border: 1px solid #555;
+  box-shadow: inset 1px 1px #aaa;
+  padding: 3px 5px;
+  border-radius: 0;
+}
+.theme-platinum select {
+  border-radius: 4px;
+  background: linear-gradient(#fbfbfb, #e2e2e2);
+  box-shadow: none;
+}
+.theme-platinum input:disabled,
+.theme-platinum textarea:disabled,
+.theme-platinum select:disabled {
+  color: #999;
+  background: #f2f2f2;
+}
+.theme-platinum input[type='checkbox'],
+.theme-platinum input[type='radio'] {
+  accent-color: #333;
+}
+
+.pt-window {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--window);
+  border: 1px solid var(--dark);
+}
+.pt-titlebar,
+.theme-platinum .dialog-titlebar {
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--stripes);
+  border-bottom: 1px solid var(--dark);
+  flex: none;
+}
+.pt-title,
+.theme-platinum .dialog-title {
+  background: var(--face);
+  padding: 0 8px;
+  font-weight: 700;
+  flex: none;
+}
+.theme-platinum .pt-closebox,
+.pt-closebox {
+  position: absolute;
+  left: 8px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--dark);
+  border-radius: 0;
+  background: linear-gradient(135deg, #999, #fff);
+  box-shadow: inset 1px 1px #fff;
+}
+.pt-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: var(--face);
+  border-bottom: 1px solid var(--line);
+  min-height: 64px;
+}
+.theme-platinum .pt-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+.theme-platinum .pt-tool:active:not(:disabled) {
+  background: #bbb;
+}
+.theme-platinum .pt-tool:disabled svg {
+  opacity: 0.35;
+}
+.pt-toolbar-right {
+  margin-left: auto;
+}
+.pt-lastsync {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.pt-lastsync span {
+  color: #555;
+}
+.pt-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.pt-tree {
+  width: 170px;
+  flex: none;
+  background: #fff;
+  border-right: 1px solid var(--line);
+  padding: 8px 6px;
+  overflow: auto;
+}
+.pt-tree-group {
+  font-weight: 700;
+  padding: 4px 4px;
+}
+.pt-tree ul {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+}
+.theme-platinum .pt-tree-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 3px 4px 3px 18px;
+  text-align: left;
+}
+.theme-platinum .pt-tree-item.active {
+  background: var(--select);
+  color: #fff;
+}
+.theme-platinum .pt-tree-item:disabled {
+  border: 0;
+  color: #aaa;
+}
+.pt-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--window);
+}
+.theme-platinum .view-header {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.theme-platinum .view-header h2 {
+  font-size: 15px;
+  font-weight: 700;
+}
+.theme-platinum .view-note {
+  color: #555;
+}
+.theme-platinum .todo-body {
+  grid-template-columns: minmax(0, 1fr) 286px;
+}
+.theme-platinum .priority {
+  gap: 4px 8px;
+}
+/* The Note box's heading names the field already. */
+.pt-note .field > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.theme-platinum .table-wrap {
+  background: #fff;
+  border-right: 1px solid var(--line);
+}
+.theme-platinum .grid th {
+  background: linear-gradient(#f4f4f4, #d8d8d8);
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid #aaa;
+  padding: 3px 8px;
+  font-weight: 700;
+}
+.theme-platinum .grid td {
+  padding: 3px 8px;
+}
+.theme-platinum .grid tbody tr:nth-child(even) td {
+  background: #f1f1f6;
+}
+.theme-platinum .grid tr.selected td {
+  background: var(--row-select) !important;
+}
+.theme-platinum .pending-diamond {
+  width: 8px;
+  height: 8px;
+  background: #e07000;
+  transform: rotate(45deg);
+}
+.theme-platinum .editor-pane {
+  padding: 12px;
+}
+.pt-group {
+  border: 1px solid var(--line);
+  box-shadow: inset 1px 1px #fff, 1px 1px #fff;
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pt-group h3 {
+  margin: 0;
+  font-size: 12.5px;
+}
+.pt-priority .priority {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.pt-priority .priority legend {
+  float: left;
+  width: auto;
+  margin: 0 6px 0 0;
+}
+.theme-platinum .todo-editor .buttons {
+  justify-content: flex-end;
+}
+
+.theme-platinum .drop-zone .table-wrap {
+  border-bottom: 1px solid var(--line);
+}
+.theme-platinum .drop-zone.over .drop-hint {
+  background: var(--row-select);
+}
+.theme-platinum .log-list {
+  background: #fff;
+  padding: 10px 14px;
+}
+.theme-platinum .split {
+  gap: 0;
+}
+.pt-statusbar {
+  padding: 3px 10px;
+  border-top: 1px solid var(--line);
+  background: var(--face);
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.theme-platinum .dialog {
+  background: var(--face);
+  border: 1px solid var(--dark);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+.theme-platinum .dialog-body {
+  padding: 14px 16px 6px;
+}
+.theme-platinum .dialog-footer {
+  padding: 8px 14px 14px;
+}
+.theme-platinum .dialog-footer button {
+  min-width: 78px;
+}
+.theme-platinum .progress {
+  border: 1px solid var(--dark);
+  background: #eee;
+}
+.theme-platinum .progress-fill {
+  background: repeating-linear-gradient(135deg, #7a7ad8 0 6px, #9a9af0 6px 12px);
+}
+.theme-platinum .prefs fieldset {
+  border: 1px solid var(--line);
+  box-shadow: inset 1px 1px #fff;
+  padding: 8px 10px;
+}

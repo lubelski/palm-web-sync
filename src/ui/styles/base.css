@@ -1,0 +1,410 @@
+/* Layout shared by every theme. Themes add their look in their own file,
+   scoped to .theme-<id>. */
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('../fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('../fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Chivo';
+  src: url('../fonts/chivo/chivo-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Chivo';
+  src: url('../fonts/chivo/chivo-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+}
+.app {
+  height: 100%;
+  min-height: 560px;
+  min-width: 760px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: default;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Views */
+.view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.view-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+.view-header h2 {
+  margin: 0;
+  flex: 1;
+  font-weight: 400;
+}
+.todo-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.field-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.check,
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.check input,
+.radio input {
+  margin: 0;
+}
+
+/* To Do: list and editor side by side. The editor pane is always there,
+   empty and disabled when nothing is selected, so selecting a row moves
+   nothing. */
+.todo-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+}
+.table-wrap {
+  overflow: auto;
+  min-height: 0;
+  position: relative;
+}
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.grid th {
+  text-align: left;
+  font-weight: 400;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.grid td {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grid tbody tr {
+  cursor: default;
+}
+.todo-table .col-check {
+  width: 28px;
+}
+.todo-table .col-pri {
+  width: 30px;
+}
+.todo-table .col-due {
+  width: 80px;
+}
+.todo-table .col-cat {
+  width: 90px;
+}
+.todo-table .col-mark {
+  width: 24px;
+}
+.todo-table tr.done .cell-task,
+.todo-table tr.done .cell-pri,
+.todo-table tr.done .cell-due,
+.todo-table tr.done .cell-cat {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+.cell-check,
+.cell-mark {
+  text-align: center;
+}
+.placeholder {
+  opacity: 0.6;
+  font-style: italic;
+}
+.empty-note {
+  padding: 12px;
+  opacity: 0.75;
+}
+.editor-pane {
+  overflow: auto;
+  min-height: 0;
+}
+.todo-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.todo-editor .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.todo-editor textarea {
+  resize: vertical;
+}
+.todo-editor .checks {
+  display: flex;
+  gap: 16px;
+}
+.priority {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.priority legend {
+  padding: 0;
+  margin-bottom: 4px;
+  width: 100%;
+}
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* Pending markers: the space is always there; the mark appears in it. */
+.pending-dot,
+.pending-diamond {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  visibility: hidden;
+}
+.pending-dot.on,
+.pending-diamond.on {
+  visibility: visible;
+}
+.asterisk {
+  visibility: hidden;
+  color: #c2410c;
+  margin-left: 2px;
+}
+.asterisk.on {
+  visibility: visible;
+}
+
+/* Install */
+.drop-zone {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.drop-zone .table-wrap {
+  flex: none;
+  max-height: 50%;
+}
+.drop-hint {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+.drop-hint p {
+  margin: 0;
+}
+.error {
+  color: #b42318;
+}
+button.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #1a4fd6;
+  text-decoration: underline;
+  cursor: pointer;
+}
+button.link:disabled {
+  color: GrayText;
+  cursor: default;
+}
+
+/* Backups */
+.split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Log */
+.log-list {
+  flex: 1;
+  overflow: auto;
+}
+.log-entry h3 {
+  margin: 0 0 4px;
+  font-size: 1em;
+}
+.log-entry ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.log-entry.failed h3 {
+  color: #b42318;
+}
+
+/* Dialogs */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.08);
+  z-index: 10;
+}
+.dialog {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100vw - 24px);
+}
+.dialog-titlebar {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.dialog-title {
+  flex: 1;
+}
+.dialog-body {
+  flex: 1;
+  min-height: 0;
+}
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: none;
+}
+
+/* HotSync window: one size in every state; only the text changes. */
+.hotsync {
+  display: flex;
+  gap: 14px;
+  height: 100%;
+}
+.hotsync-icon {
+  flex: none;
+}
+.hotsync-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hotsync-text p {
+  margin: 0 0 6px;
+}
+.hotsync-heading {
+  font-weight: 700;
+}
+.hotsync-storage {
+  margin-top: auto !important;
+  opacity: 0.75;
+}
+.connect-buttons {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 6px;
+}
+.progress {
+  height: 16px;
+  margin: 4px 0 8px;
+}
+.progress-fill {
+  height: 100%;
+}
+
+/* Preferences */
+.prefs fieldset {
+  margin: 0 0 12px;
+}
+.prefs .theme-choice {
+  display: flex;
+  align-items: flex-start;
+  margin: 4px 0;
+}
+.prefs .theme-choice input {
+  margin-top: 3px;
+}
+.prefs .theme-choice > span {
+  display: flex;
+  flex-direction: column;
+}
+.hint {
+  opacity: 0.75;
+}
+.drive-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+/* Text buttons look like links in every theme. */
+.app button.link {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+  outline: none;
+  text-shadow: none;
+}
+.connect-buttons button {
+  white-space: nowrap;
+  padding-left: 10px;
+  padding-right: 10px;
+}

@@ -1,0 +1,6 @@
+palm-sync 0.2.1
+Source: https://github.com/jichu4n/palm-sync.git
+Commit: f4da46b8fc400c611fddba2cb4be5c236d03e2f2
+Built by scripts/vendor-palm-sync.sh with browserify (the same settings as
+palm-sync's own build-browser-bundle, without inline source maps or full paths).
+No changes were made to palm-sync's source.

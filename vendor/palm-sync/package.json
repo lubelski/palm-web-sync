@@ -1,0 +1,9 @@
+{
+  "name": "palm-sync",
+  "version": "0.2.1",
+  "description": "Browser bundle of palm-sync, built from a pinned commit. See README.md.",
+  "license": "Apache-2.0",
+  "main": "palm-sync.browser.js",
+  "types": "index.d.ts",
+  "private": true
+}
